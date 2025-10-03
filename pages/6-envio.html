@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch Design</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="flex flex-col h-screen justify-between">
+<div class="flex-grow">
+<header class="bg-background-light dark:bg-background-dark/70 sticky top-0 backdrop-blur-sm z-10">
+<div class="flex items-center p-4">
+<button class="text-gray-900 dark:text-white">
+<span class="material-symbols-outlined">
+                            arrow_back_ios_new
+                        </span>
+</button>
+<h1 class="text-lg font-bold text-center flex-1 text-gray-900 dark:text-white">Salida</h1>
+<div class="w-8"></div>
+</div>
+</header>
+<main class="p-4 space-y-6">
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Correo saliente</h2>
+<div class="bg-white dark:bg-gray-800/50 rounded-xl shadow-sm overflow-hidden">
+<div class="p-4 border-b border-gray-200 dark:border-gray-700">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 mt-1">
+                                mail
+                            </span>
+<div class="flex-1">
+<h3 class="font-bold text-gray-900 dark:text-white">Asunto: Re: Estado de mi pedido #12345</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">De: soporte@aegis.com</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Para: helena@email.com</p>
+</div>
+</div>
+</div>
+<div class="p-4 text-gray-700 dark:text-gray-300 space-y-4">
+<p>Estimada Helena,</p>
+<p>Le pedimos disculpas por el retraso en nuestra respuesta. Hemos recibido su consulta sobre el estado de su pedido #12345.</p>
+<p>Actualmente estamos investigando el estado del envío y nos pondremos en contacto con usted a la brevedad con una actualización.</p>
+<p>Agradecemos su paciencia.</p>
+<p>Atentamente,<br/>El equipo de AegIs</p>
+</div>
+<div class="px-4 py-3 bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+<div class="flex items-center justify-between text-sm">
+<p class="font-medium text-gray-600 dark:text-gray-400">Estado del caso:</p>
+<div class="flex items-center gap-4">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-yellow-100 dark:bg-yellow-900/50 px-2 py-1 text-xs font-medium text-yellow-700 dark:text-yellow-300">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+                                    En Progreso
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<footer class="p-4 bg-background-light dark:bg-background-dark/70 sticky bottom-0 backdrop-blur-sm border-t border-gray-200 dark:border-gray-700">
+<button class="w-full h-12 px-5 flex items-center justify-center rounded-xl bg-primary text-white text-base font-bold tracking-wide shadow-lg shadow-primary/30 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined mr-2">send</span>
+<span>Enviar</span>
+</button>
+</footer>
+</div>
+
+</body></html>

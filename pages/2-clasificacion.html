@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>AegIs - Clasificación</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols_Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13a4ec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .fade-in {
+      animation: fadeInScale 0.5s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+  <div class="flex flex-col h-screen justify-between">
+    <div class="flex-grow overflow-y-auto">
+      <header class="sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm z-10">
+        <div class="flex items-center p-4">
+          <button class="p-2 -ml-2 text-xl" onclick="Navigation.goBack()">
+            ←
+          </button>
+          <h1 class="flex-1 text-center text-lg font-bold text-gray-900 dark:text-white pr-8">Clasificación</h1>
+        </div>
+      </header>
+
+      <main class="p-4 space-y-6">
+        <!-- Mensaje de análisis (se oculta después de 2s) -->
+        <div id="analyzing-message" class="bg-primary/10 dark:bg-primary/20 rounded-xl p-6 text-center">
+          <span class="text-primary text-4xl animate-spin inline-block">🔄</span>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-3">Analizando correo...</h2>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">La IA está procesando el contenido</p>
+        </div>
+
+        <!-- Clasificaciones (se muestran después de 2s) -->
+        <div id="classifications-container" class="hidden space-y-4">
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">Clasificación de correo electrónico</h2>
+
+          <!-- Opción 1: Incidente Reportado -->
+          <div id="option-incidente" class="relative rounded-xl overflow-hidden shadow-lg border-2 cursor-pointer transition-all hover:scale-105"
+               onclick="selectClassification('Incidente reportado')">
+            <div class="absolute inset-0 bg-cover bg-center" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.1) 100%), url("../assets/images/incidente.jpg");'></div>
+            <div class="relative p-4 flex flex-col justify-end min-h-[180px]">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-primary text-3xl">🤖</span>
+                <h3 class="text-2xl font-bold text-white">Incidente reportado</h3>
+              </div>
+              <p class="text-white/90 text-sm">El correo electrónico describe un problema o error que requiere atención inmediata.</p>
+            </div>
+          </div>
+
+          <!-- Opción 2: Caso de Investigación -->
+          <div id="option-investigacion" class="relative rounded-xl overflow-hidden shadow-lg border-2 cursor-pointer transition-all hover:scale-105"
+               onclick="selectClassification('Caso de investigación')">
+            <div class="absolute inset-0 bg-cover bg-center" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.1) 100%), url("../assets/images/investigacion.jpg");'></div>
+            <div class="relative p-4 flex flex-col justify-end min-h-[180px]">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-orange-400 text-3xl">🔍</span>
+                <h3 class="text-2xl font-bold text-white">Caso de investigación</h3>
+              </div>
+              <p class="text-white/90 text-sm">El correo electrónico requiere una investigación más profunda para determinar la causa y la solución.</p>
+            </div>
+          </div>
+
+          <!-- Opción 3: Escalamiento -->
+          <div id="option-escalamiento" class="relative rounded-xl overflow-hidden shadow-lg border-2 cursor-pointer transition-all hover:scale-105"
+               onclick="selectClassification('Escalamiento a otra área')">
+            <div class="absolute inset-0 bg-cover bg-center" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.1) 100%), url("../assets/images/escalamiento.jpg");'></div>
+            <div class="relative p-4 flex flex-col justify-end min-h-[180px]">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-blue-400 text-3xl">⬆️</span>
+                <h3 class="text-2xl font-bold text-white">Escalamiento a otra área</h3>
+              </div>
+              <p class="text-white/90 text-sm">El correo electrónico debe ser escalado a otro equipo o departamento para su resolución.</p>
+            </div>
+          </div>
+
+          <!-- Botón para continuar -->
+          <div class="mt-8 flex gap-3">
+            <button onclick="modifyClassification()"
+                    class="flex-1 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 font-bold py-3 px-6 rounded-lg transition-colors">
+              Cambiar clasificación
+            </button>
+            <button id="continue-btn" onclick="continueToChat()" disabled
+                    class="flex-1 bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              Continuar al Chat
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 sticky bottom-0">
+      <nav class="flex justify-around p-2">
+        <a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 p-2 rounded-lg hover:bg-primary/10 w-20 opacity-50 cursor-not-allowed" href="#">
+          <span class="text-xl">📥</span>
+          <span class="text-xs">Inbox</span>
+        </a>
+        <a class="flex flex-col items-center justify-center gap-1 text-primary p-2 rounded-lg bg-primary/10 w-20" href="#">
+          <span class="text-xl">🏷️</span>
+          <span class="text-xs font-bold">Clasificar</span>
+        </a>
+        <a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 p-2 rounded-lg hover:bg-primary/10 w-20 opacity-50 cursor-not-allowed" href="#">
+          <span class="text-xl">🕒</span>
+          <span class="text-xs">Historial</span>
+        </a>
+        <a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 p-2 rounded-lg hover:bg-primary/10 w-20 opacity-50 cursor-not-allowed" href="#">
+          <span class="text-xl">⚙️</span>
+          <span class="text-xs">Ajustes</span>
+        </a>
+      </nav>
+      <div class="pb-safe-area-bottom"></div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../data/casos.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+
+  <script>
+    let selectedClassification = null;
+    let caso = null;
+
+    // Seleccionar clasificación
+    function selectClassification(classification) {
+      selectedClassification = classification;
+      Storage.setClasificacion(classification);
+
+      // Marcar si fue modificada (diferente a la de la IA)
+      const wasModified = classification !== caso.clasificacion_ia;
+      Storage.setClasificacionEditada(wasModified);
+
+      if (wasModified) {
+        Storage.addMetric('classification_modified', {
+          original: caso.clasificacion_ia,
+          modified: classification
+        });
+      }
+
+      // Actualizar UI
+      updateClassificationUI(classification);
+
+      // Habilitar botón de continuar
+      document.getElementById('continue-btn').disabled = false;
+    }
+
+    // Actualizar UI visual de las opciones
+    function updateClassificationUI(selected) {
+      const options = ['incidente', 'investigacion', 'escalamiento'];
+      const classificationNames = {
+        'Incidente reportado': 'incidente',
+        'Caso de investigación': 'investigacion',
+        'Escalamiento a otra área': 'escalamiento'
+      };
+
+      const selectedOption = classificationNames[selected];
+
+      options.forEach(option => {
+        const element = document.getElementById(`option-${option}`);
+        if (option === selectedOption) {
+          element.classList.add('ring-4', 'ring-primary');
+          element.classList.remove('opacity-70');
+        } else {
+          element.classList.remove('ring-4', 'ring-primary');
+          element.classList.add('opacity-70');
+        }
+      });
+    }
+
+    // Modificar clasificación (resetear selección)
+    function modifyClassification() {
+      selectedClassification = null;
+      document.getElementById('continue-btn').disabled = true;
+
+      const options = ['option-incidente', 'option-investigacion', 'option-escalamiento'];
+      options.forEach(id => {
+        const element = document.getElementById(id);
+        element.classList.remove('ring-4', 'ring-primary', 'opacity-70');
+      });
+
+      Storage.addMetric('classification_reset');
+    }
+
+    // Continuar al chat
+    function continueToChat() {
+      if (!selectedClassification) return;
+
+      Storage.addMetric('classification_confirmed', {
+        classification: selectedClassification
+      });
+
+      Navigation.goTo('chat');
+    }
+
+    // Inicialización
+    window.addEventListener('DOMContentLoaded', () => {
+      caso = loadActiveCase();
+      if (!caso) return;
+
+      // Simular análisis de IA
+      setTimeout(() => {
+        // Ocultar mensaje de análisis
+        document.getElementById('analyzing-message').classList.add('hidden');
+
+        // Mostrar clasificaciones con animación
+        const container = document.getElementById('classifications-container');
+        container.classList.remove('hidden');
+        container.classList.add('fade-in');
+
+        // Auto-seleccionar la clasificación de la IA
+        selectClassification(caso.clasificacion_ia);
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AegIs - Wizard of Oz Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13a4ec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+  <div class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-10">
+      <div class="max-w-4xl mx-auto px-4 py-6">
+        <div class="text-center">
+          <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            AegIs Support System
+          </h1>
+          <p class="text-gray-600 dark:text-gray-400">
+            Simulación Wizard of Oz - Sistema de Soporte con IA
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-4 max-w-4xl mx-auto w-full">
+      <div class="space-y-6 py-8">
+        <!-- Introducción -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="material-symbols-outlined text-primary text-3xl">info</span>
+            <h2 class="text-xl font-bold text-gray-900 dark:text-white">
+              Bienvenido al Sistema de Soporte AegIs
+            </h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            Sistema de soporte técnico empresarial con asistencia de IA.
+            Revisa los casos pendientes y utiliza las herramientas disponibles para resolverlos eficientemente.
+            <br/><br/>
+            Selecciona uno de los casos a continuación para comenzar.
+          </p>
+        </div>
+
+        <!-- Selector de Casos -->
+        <div class="space-y-4">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+            Casos Pendientes
+          </h2>
+
+          <!-- Caso 1: Falla Servicio -->
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-shadow cursor-pointer"
+               onclick="selectCase('caso1')">
+            <div class="p-6">
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-red-600 dark:text-red-400">
+                    error
+                  </span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-1 bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 rounded text-xs font-bold">
+                      CRÍTICO
+                    </span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">Caso #2024-001</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                    Falla masiva en nuestro canal
+                  </h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                    Cliente: IT Plataforma - Entidad 1 • itplataforma@ent1.com.co
+                  </p>
+                  <p class="text-sm text-gray-700 dark:text-gray-300">
+                    Servicio tuhojadevidaWS generando código de respuesta 99 - Error Servicio en todas las consultas.
+                    Bloqueo total de procesos de aprobación.
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-gray-400">
+                  chevron_right
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caso 2: Inconsistencia Respuesta -->
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-shadow cursor-pointer"
+               onclick="selectCase('caso2')">
+            <div class="p-6">
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-orange-600 dark:text-orange-400">
+                    warning
+                  </span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded text-xs font-bold">
+                      ALTA
+                    </span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">Caso #2024-002</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                    Error respuesta decisión
+                  </h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                    Cliente: Analista Financiero - Entidad 2 • analistafin@ent2.com
+                  </p>
+                  <p class="text-sm text-gray-700 dark:text-gray-300">
+                    Persona Pepito Pérez generando aprobación inconsistente en producto tomaDecisión.
+                    Resultado no coincide con políticas configuradas.
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-gray-400">
+                  chevron_right
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caso 3: Solicitud Comercial -->
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-shadow cursor-pointer"
+               onclick="selectCase('caso3')">
+            <div class="p-6">
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">
+                    business
+                  </span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded text-xs font-bold">
+                      MEDIA - COMERCIAL
+                    </span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">Caso #2024-003</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                    Información producto tuhojadevida
+                  </h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                    Cliente: Riesgos y Créditos - Entidad 3 • riesgoscreditos@ent3.com
+                  </p>
+                  <p class="text-sm text-gray-700 dark:text-gray-300">
+                    Solicitud de información comercial: procesos de contratación y tarifas para
+                    bolsa de 2000 consultas mensuales.
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-gray-400">
+                  chevron_right
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instrucciones -->
+        <div class="bg-primary/10 dark:bg-primary/20 rounded-xl p-6">
+          <h3 class="font-bold text-gray-900 dark:text-white mb-3">
+            📋 ¿Cómo funciona la simulación?
+          </h3>
+          <ol class="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+            <li>1. Selecciona un caso de cliente</li>
+            <li>2. Revisa el correo del cliente en la bandeja de entrada</li>
+            <li>3. La IA clasificará automáticamente el caso</li>
+            <li>4. Interactúa con la IA en el chat para ajustar la respuesta</li>
+            <li>5. Consulta casos similares si lo necesitas</li>
+            <li>6. Aprueba o modifica la respuesta sugerida</li>
+            <li>7. Confirma y envía la respuesta al cliente</li>
+          </ol>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-4">
+      <div class="max-w-4xl mx-auto px-4 text-center text-sm text-gray-600 dark:text-gray-400">
+        <p>Proyecto Wizard of Oz - Sistema de Soporte AegIs</p>
+        <p class="mt-1">Simulación para evaluación de experiencia de usuario</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./data/casos.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/navigation.js"></script>
+
+  <script>
+    function selectCase(casoId) {
+      // Guardar métricas
+      Storage.addMetric('case_selected', { casoId });
+
+      // Iniciar flujo
+      Navigation.startCase(casoId);
+    }
+  </script>
+</body>
+</html>
