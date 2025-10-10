@@ -3,20 +3,20 @@
 const Navigation = {
   // Páginas disponibles
   pages: {
-    home: '/index.html',
-    bandeja: '/pages/1-bandeja.html',
-    clasificacion: '/pages/2-clasificacion.html',
-    chat: '/pages/3-chat-ia.html',
-    historicos: '/pages/4-casos-historicos.html',
-    confirmacion: '/pages/5-confirmacion.html',
-    envio: '/pages/6-envio.html',
-    bpm: '/pages/7-bpm.html'
+    home: '../index.html',
+    bandeja: './page/1-bandeja.html',
+    clasificacion: './2-clasificacion.html',
+    chat: './3-chat-ia-fondo-textoblanco.html',
+    historicos: './4-casos-historicos.html',
+    confirmacion: './5-confirmacion.html',
+    envio: './6-envio.html',
+    bpm: './7-bpm.html'
   },
 
   // Navegar a una página específica
   goTo(page) {
     if (this.pages[page]) {
-      window.location.href = this.pages[page];
+        window.location.href = this.pages[page];
     } else {
       console.error(`Página ${page} no encontrada`);
     }

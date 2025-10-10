@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>AegIs - Confirmación</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13a4ec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+            "ai": "#13a4ec",
+            "human": "#f39c12",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.75rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+  <div class="flex flex-col min-h-screen">
+    <header class="flex items-center justify-between p-4 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <button class="flex items-center justify-center w-10 h-10 text-gray-800 dark:text-gray-200 text-xl" onclick="Navigation.goBack()">
+        ←
+      </button>
+      <h1 class="text-lg font-bold text-gray-900 dark:text-white">Confirmación</h1>
+      <div class="w-10 h-10"></div>
+    </header>
+
+    <main class="flex-grow p-4 space-y-4 overflow-y-auto">
+      <!-- Clasificación -->
+      <div class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-2 h-2 rounded-full bg-primary"></div>
+          <p class="text-sm font-semibold text-primary">IA</p>
+        </div>
+        <h2 class="text-base font-bold mb-1 text-gray-900 dark:text-white">Clasificación</h2>
+        <p class="text-gray-600 dark:text-gray-400 text-sm" id="clasificacion-text">...</p>
+        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1" id="clasificacion-status"></p>
+      </div>
+
+      <!-- Prioridad -->
+      <div class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-2 h-2 rounded-full bg-primary"></div>
+          <p class="text-sm font-semibold text-primary">IA</p>
+        </div>
+        <h2 class="text-base font-bold mb-1 text-gray-900 dark:text-white">Prioridad</h2>
+        <p class="text-gray-600 dark:text-gray-400 text-sm" id="prioridad-text">...</p>
+      </div>
+
+      <!-- Respuesta IA Original -->
+      <div class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-2 h-2 rounded-full bg-primary"></div>
+          <p class="text-sm font-semibold text-primary">IA</p>
+        </div>
+        <h2 class="text-base font-bold mb-1 text-gray-900 dark:text-white">Respuesta Sugerida</h2>
+        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed whitespace-pre-line" id="respuesta-ia-text">...</p>
+      </div>
+
+      <!-- Respuesta Final (si fue editada) -->
+      <div id="respuesta-editada-container" class="hidden p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm border-l-4 border-human">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-2 h-2 rounded-full bg-human"></div>
+          <p class="text-sm font-semibold text-human">Analista (Editado)</p>
+        </div>
+        <h2 class="text-base font-bold mb-1 text-gray-900 dark:text-white">Respuesta Final</h2>
+        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed whitespace-pre-line" id="respuesta-final-text">...</p>
+      </div>
+    </main>
+
+    <footer class="p-4 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+      <div class="grid grid-cols-2 gap-4">
+        <button onclick="editarRespuesta()"
+                class="flex items-center justify-center h-12 px-6 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 font-bold rounded-lg transition-colors">
+          <span>Editar</span>
+        </button>
+        <button onclick="confirmarEnvio()"
+                class="flex items-center justify-center h-12 px-6 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-colors">
+          <span>Confirmar</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../data/casos.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+
+  <script>
+    let caso = null;
+
+    // Cargar datos de confirmación
+    function loadConfirmationData() {
+      caso = loadActiveCase();
+      if (!caso) return;
+
+      // Clasificación
+      const clasificacion = Storage.getClasificacion() || caso.clasificacion_ia;
+      document.getElementById('clasificacion-text').textContent = clasificacion;
+
+      // Verificar si fue modificada
+      const clasificacionEditada = Storage.isClasificacionEditada();
+      if (clasificacionEditada) {
+        document.getElementById('clasificacion-status').textContent = '✏️ Modificada por el analista';
+        document.getElementById('clasificacion-status').classList.add('text-human');
+      } else {
+        document.getElementById('clasificacion-status').textContent = '✓ Sugerida por IA';
+        document.getElementById('clasificacion-status').classList.add('text-primary');
+      }
+
+      // Prioridad
+      document.getElementById('prioridad-text').textContent = caso.prioridad_ia;
+
+      // Respuesta IA Original
+      document.getElementById('respuesta-ia-text').textContent = caso.respuesta_ia;
+
+      // Respuesta Final (si fue editada)
+      const respuestaFinal = Storage.getRespuesta() || caso.respuesta_ia;
+      const respuestaEditada = Storage.isRespuestaEditada();
+
+      if (respuestaEditada && respuestaFinal !== caso.respuesta_ia) {
+        document.getElementById('respuesta-editada-container').classList.remove('hidden');
+        document.getElementById('respuesta-final-text').textContent = respuestaFinal;
+      }
+    }
+
+    // Volver a editar
+    function editarRespuesta() {
+      Storage.addMetric('confirmation_edit_clicked');
+      Navigation.goTo('chat');
+    }
+
+    // Confirmar y enviar
+    function confirmarEnvio() {
+      Storage.addMetric('confirmation_confirmed');
+
+      // Mostrar mensaje de confirmación
+      //alert('✓ Caso confirmado y procesado correctamente.\n\nLa respuesta será enviada al cliente.');
+
+      // Volver al inicio para un nuevo caso
+      Storage.reset();
+      Navigation.goTo('home');
+    }
+
+    // Inicializar al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      loadConfirmationData();
+    });
+  </script>
+</body>
+</html>

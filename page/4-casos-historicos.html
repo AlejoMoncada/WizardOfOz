@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13a4ec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101c22",
+            },
+            fontFamily: {
+              "display": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<title>Stitch Design</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="flex h-auto min-h-screen w-full flex-col justify-between">
+<div>
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex items-center justify-between px-4 py-3">
+<button class="flex h-10 w-10 items-center justify-center text-gray-700 dark:text-gray-300">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-gray-900 dark:text-white">Casos similares</h1>
+<div class="w-10"></div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto p-4">
+<h2 class="px-4 pb-4 text-xl font-bold text-gray-900 dark:text-white">Casos similares</h2>
+<div class="space-y-4">
+<div class="flex items-start gap-4 rounded-lg bg-white dark:bg-gray-800 p-4 shadow-sm">
+<div class="flex-1">
+<p class="text-sm font-medium text-primary">Caso 1</p>
+<h3 class="mt-1 font-bold text-gray-900 dark:text-white">Consulta sobre la integración de la API</h3>
+<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">El cliente pregunta sobre la integración de la API en su sistema.</p>
+</div>
+<div class="h-20 w-20 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB7F_LQgpq4zhhJKdjKjf0MZOjE9lF0UtW2qNL3-qihJx5R7sTNEg-XOKWX04FG16UQeLTGPfNN1_SPwu_BLucnopT27erlfavbqRyA5cqIPaDduKjTGqf8fzJrlMqAHUdkRUZ_vsTqx_UeeOSI4OL1Q3GgCAn01UxzBBdkpNrePTAQjHNMx2JHSMh5KfD1UjYtySvJOCAKr3-nfrSKSwxHgBDJdB2gVZHl1xBZZJu_2ucteaE754jCu7DsenH73QChHXou3OKVFA");'></div>
+</div>
+<div class="flex items-start gap-4 rounded-lg bg-white dark:bg-gray-800 p-4 shadow-sm">
+<div class="flex-1">
+<p class="text-sm font-medium text-primary">Caso 2</p>
+<h3 class="mt-1 font-bold text-gray-900 dark:text-white">Problemas con la autenticación de la API</h3>
+<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">El cliente informa problemas con la autenticación de la API.</p>
+</div>
+<div class="h-20 w-20 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDXKPXBnrtjmqjHlYr1QBFuQOd4yEHTO1_Sjr_vUwOAPgM5a5OAdMVw2bL89Sog1KfhwW-Se1DA4a67nIoQrIvYSlzg-eASKbjWoMnieiatOd8LHFwMM6imXIbaNwSQiWqtIqdetNNqhoz8Vl0twnIRqrR47viGkFCm5G8mqClZjbF15CZKVRZPPb18J0toiAyfTyDpIc1nBsVyThAyPhUYkaYlDtoPV57y6ykrFedeljU6pDq75nG2ogR1Q-IFl-Fmw4jrWJ8sew");'></div>
+</div>
+<div class="flex items-start gap-4 rounded-lg bg-white dark:bg-gray-800 p-4 shadow-sm">
+<div class="flex-1">
+<p class="text-sm font-medium text-primary">Caso 3</p>
+<h3 class="mt-1 font-bold text-gray-900 dark:text-white">Documentación de la API</h3>
+<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">El cliente solicita la documentación de la API.</p>
+</div>
+<div class="h-20 w-20 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLAUcB7Nj1Yq7flqG70MAPdbf10tBMCAHQVxBepnBQsF8hsvCW7w5ml5JCNW07KuPv0WKxOV0zl1KBwI51mRb1ePRcoqrx13jr-5jQ5Gc6le8UfxWgd1A0Nzs52iAkeJQQcRilHxLeGW1IaR-8McqwPaMvUYQAHneKOwCeiIcMdFm9cnfdPuRKj66BOskM0iTG5QJfNpsTFqQHBFLSY2uSKHUYQlEiDViHZhWer6EcnB7RU3hT2ac7nY6SSpUcuiVPG24EedrqeQ");'></div>
+</div>
+</div>
+<div class="mt-8">
+<h2 class="flex items-center gap-2 px-4 pb-4 text-xl font-bold text-gray-900 dark:text-white">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+              Respuesta sugerida por la IA
+            </h2>
+<div class="relative overflow-hidden rounded-xl bg-gray-800">
+<div class="absolute inset-0 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqmf60PFBeBgXeY7yOvQyeSHlBaf7usPZ2wwLJzbgF1JaWg0J5MlKGHIV-wpe-M7MSkNdY4ZkVdSMewUL-XwD3nds3aYbRht9eY51qI-0lnjU2-zpzvQLvZGonLGBSbZ9doX5sn-RJNrV-vmEgqS-f48K4sp9CWKwMgiPWD7V_AO1MWq1sq2QGfmTVYj-PUeCXO7v0hbPi7Hb1VCFRj2-KgYcAbHk94nK5UsxfG2rjKpr-hobmhKiISXoIe4HmQkSgSdGapHvSXA");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
+<div class="relative flex flex-col justify-end p-6 pt-32">
+<p class="text-base font-medium text-white">
+                  Hola [Nombre del cliente], Gracias por contactarnos. Para integrar la API, por favor sigue estos pasos: 1. Obtén las credenciales de la API. 2. Autentica tu aplicación. 3. Realiza las solicitudes necesarias. Si necesitas más ayuda, consulta nuestra documentación en [enlace].
+                </p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<footer class="sticky bottom-0 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-700 p-4">
+<div class="flex max-w-lg mx-auto items-center justify-center gap-3">
+<button class="flex-1 rounded-full bg-gray-200 dark:bg-gray-700 px-4 py-3 text-sm font-bold text-gray-800 dark:text-gray-200">
+            Rechazar
+          </button>
+<button class="flex-1 rounded-full bg-primary px-4 py-3 text-sm font-bold text-white">
+            Usar respuesta
+          </button>
+</div>
+</footer>
+</div>
+
+</body></html>

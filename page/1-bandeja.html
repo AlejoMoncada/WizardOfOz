@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+  <link as="style" href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#13a4ec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: {
+            display: ["Inter"],
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+        },
+      },
+    };
+  </script>
+  <title>AegIs - Bandeja de Entrada</title>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+  <div class="relative flex h-auto min-h-screen w-full flex-col justify-between overflow-x-hidden">
+    <div class="flex-grow">
+      <header class="flex items-center justify-between border-b border-background-light-200 dark:border-background-dark-700 bg-background-light dark:bg-background-dark px-4 py-3 shadow-sm sticky top-0 z-10">
+        <button class="text-gray-600 dark:text-gray-300 text-xl" onclick="Navigation.goTo('home')">
+          ←
+        </button>
+        <h1 class="text-lg font-bold text-gray-900 dark:text-white flex-1 text-center">Bandeja de Entrada</h1>
+        <div class="w-6"></div>
+      </header>
+
+      <main class="p-4 space-y-3">
+        <!-- Los casos se cargarán dinámicamente aquí -->
+        <div id="casos-container"></div>
+      </main>
+    </div>
+
+    <footer class="sticky bottom-0 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800">
+      <nav class="flex justify-around px-2 py-1">
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg py-2 text-primary" href="#">
+          <span class="text-xl">📥</span>
+          <p class="text-xs font-medium tracking-wide">Entrada</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg py-2 text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary opacity-50 cursor-not-allowed" href="#">
+          <span class="text-xl">🏷️</span>
+          <p class="text-xs font-medium tracking-wide">Clasificación</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg py-2 text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary opacity-50 cursor-not-allowed" href="#">
+          <span class="text-xl">🔄</span>
+          <p class="text-xs font-medium tracking-wide">BPM</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg py-2 text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary opacity-50 cursor-not-allowed" href="#">
+          <span class="text-xl">💬</span>
+          <p class="text-xs font-medium tracking-wide">Historial</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg py-2 text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary opacity-50 cursor-not-allowed" href="#">
+          <span class="text-xl">⚙️</span>
+          <p class="text-xs font-medium tracking-wide">Interacción</p>
+        </a>
+      </nav>
+      <div class="h-safe-area-bottom"></div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../data/casos.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+
+  <script>
+    // Función para renderizar un caso en la bandeja
+    function renderCaso(caso, isActive = false) {
+      const container = document.getElementById('casos-container');
+
+      const casoDiv = document.createElement('div');
+      casoDiv.className = `bg-white dark:bg-background-dark/50 rounded-lg shadow-sm cursor-pointer hover:shadow-md transition-shadow ${
+        isActive ? 'ring-2 ring-primary' : ''
+      }`;
+      casoDiv.onclick = () => selectCaso(caso.id);
+
+      // Determinar el badge según el tipo
+      const badgeColors = {
+        falla_servicio: 'bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300',
+        inconsistencia_respuesta: 'bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300',
+        solicitud_comercial: 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300'
+      };
+
+      const badgeLabels = {
+        falla_servicio: 'CRÍTICO',
+        inconsistencia_respuesta: 'ALTA',
+        solicitud_comercial: 'COMERCIAL'
+      };
+
+      casoDiv.innerHTML = `
+        <div class="flex items-start gap-4 p-4 border-b border-gray-200 dark:border-gray-700">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700 text-2xl">
+            📧
+          </div>
+          <div class="flex-grow">
+            <div class="flex items-center gap-2 mb-1">
+              <p class="font-semibold text-gray-800 dark:text-gray-100">${caso.cliente.nombre}</p>
+              <span class="px-2 py-0.5 text-xs font-bold rounded ${badgeColors[caso.tipo]}">
+                ${badgeLabels[caso.tipo]}
+              </span>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-1">${caso.asunto}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-500">
+              ${caso.fecha} • ${caso.ticket}
+            </p>
+          </div>
+          ${isActive ? '<span class="text-primary text-xl">→</span>' : ''}
+        </div>
+      `;
+
+      container.appendChild(casoDiv);
+    }
+
+    // Función para seleccionar un caso y continuar
+    function selectCaso(casoId) {
+      Storage.setCasoActivo(casoId);
+      Storage.addMetric('email_opened', { casoId });
+
+      // Mostrar el caso seleccionado en pantalla completa
+      showCasoDetalle(casoId);
+    }
+
+    // Mostrar el detalle completo del correo
+    function showCasoDetalle(casoId) {
+      const caso = getCasoById(casoId);
+      if (!caso) return;
+
+      const container = document.getElementById('casos-container');
+      container.innerHTML = `
+        <div class="bg-white dark:bg-background-dark/50 rounded-lg shadow-sm">
+          <div class="flex items-start gap-4 p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/20 text-2xl">
+              👤
+            </div>
+            <div class="flex-grow">
+              <p class="font-semibold text-gray-800 dark:text-gray-100">Cliente: ${caso.cliente.nombre}</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400">${caso.cliente.email}</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                <strong>Asunto:</strong> ${caso.asunto}
+              </p>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-line">
+              ${caso.mensaje}
+            </p>
+          </div>
+        </div>
+
+        <!-- Botón para continuar -->
+        <div class="mt-6">
+          <button onclick="continueToClassification()"
+                  class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-colors flex items-center justify-center gap-2">
+            <span>La IA está analizando...</span>
+            <span class="text-xl animate-spin inline-block">🔄</span>
+          </button>
+        </div>
+      `;
+
+      // Auto-avanzar después de 2 segundos (simulando que IA analiza)
+      setTimeout(() => {
+        continueToClassification();
+      }, 2000);
+    }
+
+    // Función para continuar a clasificación
+    function continueToClassification() {
+      Storage.addMetric('classification_started');
+	  Navigation.goTo('clasificacion');
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      const casoActivo = Storage.getCasoActivo();
+
+      if (!casoActivo) {
+        // Si no hay caso activo, redirigir a inicio
+        Navigation.goTo('home');
+        return;
+      }
+
+      // Cargar el caso activo directamente en vista detalle
+      showCasoDetalle(casoActivo);
+    });
+  </script>
+</body>
+</html>

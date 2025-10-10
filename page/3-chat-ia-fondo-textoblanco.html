@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>AegIs Chat</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13a4ec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    .chat-bubble-ai {
+      border-bottom-left-radius: 0;
+    }
+    .chat-bubble-human {
+      border-bottom-right-radius: 0;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  @keyframes neuralGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-bg {
+      background: linear-gradient(-45deg, #0a0f1f, #0e2235, #122b40, #0a0f1f);
+      background-size: 400% 400%;
+      animation: neuralGlow 12s ease infinite;
+    }
+  </style>
+</head>
+<body class="font-display text-gray-800 dark:text-gray-200 relative">
+  <div class="absolute inset-0 -z-10 animated-bg">
+    <div class="absolute inset-0 opacity-25 bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(19,164,236,0.25)_0%,transparent_60%)]"></div>
+  </div>
+  <div class="flex flex-col h-screen">
+    <header class="flex items-center justify-between p-4 bg-background-light dark:bg-background-dark border-b border-gray-200 dark:border-gray-800 shadow-sm sticky top-0 z-10">
+      <button class="text-gray-800 dark:text-gray-200" onclick="Navigation.goBack()">
+        <span class="material-symbols-outlined">arrow_back_ios_new</span>
+      </button>
+      <div class="text-center">
+        <h1 class="text-lg font-bold text-gray-900 dark:text-gray-100" id="chat-title">Chat con AegIs</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400" id="client-name">Cliente: ...</p>
+      </div>
+      <button class="text-gray-800 dark:text-gray-200">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 space-y-6" id="chat-container">
+      <!-- Los mensajes se cargarán aquí dinámicamente -->
+    </main>
+
+    <footer class="p-4 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800">
+      <div class="relative">
+        <textarea id="user-input"
+                  class="form-textarea w-full rounded-lg bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 focus:ring-primary focus:border-primary text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 pr-28 pl-4 py-3 resize-none"
+                  placeholder="Escribe un mensaje a AegIs..."
+                  rows="1"></textarea>
+        <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+          <button class="text-gray-500 hover:text-primary dark:hover:text-primary-300" onclick="viewHistoricos()">
+            <span class="material-symbols-outlined">history</span>
+          </button>
+          <button class="bg-primary text-white rounded-full p-2 hover:bg-primary/90" onclick="sendMessage()">
+            <span class="material-symbols-outlined">send</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../data/casos.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/chatbot.js"></script>
+
+  <script>
+    let caso = null;
+    let currentResponse = null;
+
+    // Inicializar chat
+    async function initChat() {
+      caso = loadActiveCase();
+      if (!caso) return;
+
+      // Actualizar header
+      document.getElementById('chat-title').textContent = `Ticket ${caso.ticket}`;
+      document.getElementById('client-name').textContent = `Cliente: ${caso.cliente.nombre}`;
+
+      // Limpiar historial de chat previo
+      Storage.clearChatHistory();
+
+      // Mostrar indicador de escritura
+      showTypingIndicator();
+
+      // Esperar un poco para simular que la IA está pensando
+      await Chatbot.simulateTyping(1500);
+
+      removeTypingIndicator();
+
+      // Mensaje inicial de análisis
+      const initialMessage = Chatbot.getInitialMessage(caso);
+      renderChatMessage(initialMessage, false);
+      Storage.addChatInteraction(initialMessage, false);
+
+      // Esperar un poco más
+      await Chatbot.simulateTyping(1000);
+
+      // Mostrar la respuesta sugerida
+      showSuggestedResponse();
+    }
+
+    // Mostrar respuesta sugerida con botones de acción
+    function showSuggestedResponse() {
+      currentResponse = caso.respuesta_ia;
+      Storage.setRespuesta(currentResponse);
+
+      const container = document.getElementById('chat-container');
+
+      // Crear contenedor especial para la respuesta
+      const responseDiv = document.createElement('div');
+      responseDiv.className = 'flex items-start gap-3';
+      responseDiv.innerHTML = `
+        <img alt="AegIs Avatar" class="w-8 h-8 rounded-full opacity-0"
+             src="https://ui-avatars.com/api/?name=AI&background=13a4ec&color=fff"/>
+        <div class="flex flex-col items-start w-full max-w-[85%]">
+          <div class="bg-primary/10 dark:bg-primary/20 border border-primary/50 text-gray-800 dark:text-gray-200 p-4 rounded-lg w-full">
+            <p class="text-sm font-medium text-white mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">smart_toy</span>
+              Respuesta sugerida:
+            </p>
+            <div class="text-sm text-white bg-transparent p-0 border-0 whitespace-pre-line" id="suggested-response-text">
+              ${currentResponse}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mt-3 w-full flex-wrap">
+            <button onclick="approveResponse()"
+                    class="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-600 dark:text-green-400 font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-1 min-w-[100px]">
+              ✓ Aprobar
+            </button>
+            <button onclick="modifyResponse()"
+                    class="flex-1 bg-primary/20 hover:bg-primary/30 text-primary dark:text-primary-300 font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-1 min-w-[100px]">
+              ✏️ Modificar
+            </button>
+            <button onclick="rejectResponse()"
+                    class="flex-1 bg-red-500/20 hover:bg-red-500/30 text-red-600 dark:text-red-400 font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-1 min-w-[100px]">
+              ✕ Rechazar
+            </button>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(responseDiv);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // Aprobar respuesta
+    function approveResponse() {
+      Storage.addMetric('response_approved', {
+        wasModified: false,
+        responseLength: currentResponse.length
+      });
+
+      const message = Chatbot.getApprovalMessage();
+      showTypingIndicator();
+
+      setTimeout(() => {
+        removeTypingIndicator();
+        renderChatMessage(message, false);
+        Storage.addChatInteraction(message, false);
+
+        // Dar tiempo al usuario para leer y luego continuar
+        setTimeout(() => {
+          Navigation.goTo('confirmacion');
+        }, 1500);
+      }, 1000);
+    }
+
+    // Modificar respuesta
+    function modifyResponse() {
+      Storage.addMetric('response_modify_clicked');
+
+      const responseText = document.getElementById('suggested-response-text');
+      responseText.contentEditable = true;
+      responseText.classList.add('border', 'border-primary', 'p-2', 'rounded', 'bg-white', 'dark:bg-gray-700');
+      responseText.focus();
+
+      // Cambiar botones
+      const buttonsContainer = responseText.closest('.flex.flex-col').querySelector('.flex.items-center');
+      buttonsContainer.innerHTML = `
+        <button onclick="saveModifiedResponse()"
+                class="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-600 dark:text-green-400 font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-1">
+          💾 Guardar
+        </button>
+        <button onclick="cancelModification()"
+                class="flex-1 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-1">
+          ✕ Cancelar
+        </button>
+      `;
+    }
+
+    // Guardar respuesta modificada
+    function saveModifiedResponse() {
+      const responseText = document.getElementById('suggested-response-text');
+      const modifiedResponse = responseText.innerText.trim();
+
+      if (modifiedResponse !== currentResponse) {
+        currentResponse = modifiedResponse;
+        Storage.setRespuesta(modifiedResponse);
+        Storage.setRespuestaEditada(true);
+        Storage.addMetric('response_modified', {
+          originalLength: caso.respuesta_ia.length,
+          modifiedLength: modifiedResponse.length
+        });
+
+        // Mostrar confirmación
+        renderChatMessage('He guardado los cambios en la respuesta. Puedes continuar a la confirmación cuando estés listo.', false);
+      }
+
+      responseText.contentEditable = false;
+      responseText.classList.remove('border', 'border-primary', 'p-2', 'bg-white', 'dark:bg-gray-700');
+
+      // Restaurar botones
+      const buttonsContainer = responseText.closest('.flex.flex-col').querySelector('.flex.items-center');
+      buttonsContainer.innerHTML = `
+        <button onclick="approveResponse()"
+                class="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-600 dark:text-green-400 font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-1">
+          ✓ Aprobar
+        </button>
+      `;
+    }
+
+    // Cancelar modificación
+    function cancelModification() {
+      const responseText = document.getElementById('suggested-response-text');
+      responseText.innerText = currentResponse;
+      responseText.contentEditable = false;
+      responseText.classList.remove('border', 'border-primary', 'p-2', 'bg-white', 'dark:bg-gray-700');
+
+      Storage.addMetric('response_modification_cancelled');
+
+      // Restaurar botones originales
+      const buttonsContainer = responseText.closest('.flex.flex-col').querySelector('.flex.items-center');
+      buttonsContainer.innerHTML = `
+        <button onclick="approveResponse()"
+                class="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-600 dark:text-green-400 font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-1 min-w-[100px]">
+          ✓ Aprobar
+        </button>
+        <button onclick="modifyResponse()"
+                class="flex-1 bg-primary/20 hover:bg-primary/30 text-primary dark:text-primary-300 font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-1 min-w-[100px]">
+          ✏️ Modificar
+        </button>
+        <button onclick="rejectResponse()"
+                class="flex-1 bg-red-500/20 hover:bg-red-500/30 text-red-600 dark:text-red-400 font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-1 min-w-[100px]">
+          ✕ Rechazar
+        </button>
+      `;
+    }
+
+    // Rechazar respuesta
+    async function rejectResponse() {
+      Storage.addMetric('response_rejected');
+
+      showTypingIndicator();
+      await Chatbot.simulateTyping(1000);
+      removeTypingIndicator();
+
+      const message = Chatbot.getRejectionMessage();
+      renderChatMessage(message, false);
+      Storage.addChatInteraction(message, false);
+    }
+
+    // Enviar mensaje del usuario
+    async function sendMessage() {
+      const input = document.getElementById('user-input');
+      const message = input.value.trim();
+
+      if (!message) return;
+
+      // Mostrar mensaje del usuario
+      renderChatMessage(message, true);
+      Storage.addChatInteraction(message, true);
+      Storage.addMetric('chat_message_sent', { message: message.substring(0, 50) });
+
+      // Limpiar input
+      input.value = '';
+
+      // Simular que la IA está procesando
+      showTypingIndicator();
+      await Chatbot.simulateTyping(1500);
+      removeTypingIndicator();
+
+      // Generar respuesta del bot
+      const botResponse = Chatbot.generateResponse(message, currentResponse);
+
+      if (botResponse.success && botResponse.newResponse) {
+        // La IA pudo modificar la respuesta
+        currentResponse = botResponse.newResponse;
+        Storage.setRespuesta(currentResponse);
+        Storage.setRespuestaEditada(true);
+
+        // Actualizar la respuesta mostrada
+        const responseText = document.getElementById('suggested-response-text');
+        if (responseText) {
+          responseText.innerText = currentResponse;
+        }
+
+        Storage.addMetric('response_adjusted_via_chat', { intent: Chatbot.detectIntent(message) });
+      }
+
+      // Mostrar respuesta del bot
+      renderChatMessage(botResponse.message, false);
+      Storage.addChatInteraction(botResponse.message, false);
+    }
+
+    // Ver casos históricos
+    function viewHistoricos() {
+      Storage.addMetric('historicos_button_clicked');
+      Navigation.goTo('historicos');
+    }
+
+    // Event listener para enter en el input
+    document.addEventListener('DOMContentLoaded', () => {
+      const input = document.getElementById('user-input');
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+      // Inicializar chat
+      initChat();
+    });
+  </script>
+</body>
+</html>

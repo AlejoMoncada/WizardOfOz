@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AegIs - Mobile App</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col justify-between">
+<div class="flex-grow">
+<header class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm p-4 pb-2 justify-between">
+<button class="text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined text-3xl">arrow_back</span>
+</button>
+<h1 class="text-slate-900 dark:text-white text-lg font-bold text-center flex-1">AegIs</h1>
+<div class="w-10"></div>
+</header>
+<main class="p-4 space-y-6">
+<div class="bg-white dark:bg-slate-800/50 rounded-xl shadow-sm">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold p-4 border-b border-slate-200 dark:border-slate-700">Clasificación</h2>
+<div class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<p class="text-slate-600 dark:text-slate-400 text-sm">Tipo de correo</p>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium">Incidente</p>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-slate-600 dark:text-slate-400 text-sm">Fecha de recepción</p>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium">2024-01-15</p>
+</div>
+<div>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-1">Resumen</p>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium">Resumen del incidente</p>
+</div>
+</div>
+</div>
+<div class="flex justify-center items-center">
+<div class="w-px h-8 bg-slate-300 dark:bg-slate-600"></div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 -my-2">arrow_downward</span>
+<div class="w-px h-8 bg-slate-300 dark:bg-slate-600"></div>
+</div>
+<div class="bg-white dark:bg-slate-800/50 rounded-xl shadow-sm">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold p-4 border-b border-slate-200 dark:border-slate-700">BPM</h2>
+<div class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<p class="text-slate-600 dark:text-slate-400 text-sm">ID de caso</p>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium">12345</p>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-slate-600 dark:text-slate-400 text-sm">Fecha de creación</p>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium">2024-01-16</p>
+</div>
+<div>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-1">Resumen</p>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium">Resumen del caso</p>
+</div>
+</div>
+</div>
+<div class="hidden bg-primary/10 dark:bg-primary/20 p-4 rounded-xl">
+<h2 class="text-primary font-bold mb-2">Canales de Contacto para Escalación</h2>
+<p class="text-slate-700 dark:text-slate-300 text-sm">
+                        Para escalar este asunto, por favor utilice los siguientes canales de contacto:
+                    </p>
+<ul class="list-disc list-inside mt-2 text-sm text-slate-700 dark:text-slate-300">
+<li>Teléfono: +1-202-555-0191</li>
+<li>Email: support-escalation@aegis.com</li>
+</ul>
+</div>
+</main>
+</div>
+<footer class="sticky bottom-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800">
+<nav class="flex justify-around items-center px-2 py-2">
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 w-1/5" href="#">
+<span class="material-symbols-outlined">inbox</span>
+<span class="text-xs font-medium">Entrada</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 w-1/5" href="#">
+<span class="material-symbols-outlined">sort</span>
+<span class="text-xs font-medium">Clasificación</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary w-1/5" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">web_asset</span>
+<span class="text-xs font-bold">BPM</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 w-1/5" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-xs font-medium">Historial</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 w-1/5" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-xs font-medium">Interacción</span>
+</a>
+</nav>
+<div class="h-safe-area-bottom bg-background-light dark:bg-background-dark"></div>
+</footer>
+</div>
+
+</body></html>
